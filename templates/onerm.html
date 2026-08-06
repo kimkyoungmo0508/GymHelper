@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>1RM 계산기</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💪 1RM 계산기</h1>
+
+<form method="POST">
+
+<input
+type="number"
+name="weight"
+placeholder="무게(kg)"
+required>
+
+<br><br>
+
+<input
+type="number"
+name="reps"
+placeholder="횟수"
+required>
+
+<br><br>
+
+<button type="submit">
+계산하기
+</button>
+
+</form>
+
+{% if result %}
+
+<h2>
+예상 1RM : {{ result }} kg
+</h2>
+
+{% endif %}
+
+<br>
+
+<a href="/">🏠 홈으로</a>
+
+</div>
+
+</body>
+</html>

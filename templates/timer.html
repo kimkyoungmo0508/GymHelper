@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>운동 타이머</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🏋 운동 타이머</h1>
+
+        <input
+            type="number"
+            id="work"
+            placeholder="운동 시간(초)"
+            value="60">
+
+        <input
+            type="number"
+            id="rest"
+            placeholder="휴식 시간(초)"
+            value="90">
+
+        <input
+            type="number"
+            id="sets"
+            placeholder="세트 수"
+            value="4">
+
+        <button onclick="startTimer()">▶ 시작</button>
+
+        <button onclick="pauseTimer()">⏸ 일시정지</button>
+
+        <button onclick="resetTimer()">🔄 초기화</button>
+
+        <h2 id="state">대기중</h2>
+
+        <div class="progress">
+
+            <div id="progress-bar"></div>
+
+        </div>
+
+        <h1 id="time">00:00</h1>
+
+        <h2 id="setInfo">세트 0 / 0</h2>
+
+        <br>
+
+        <a href="/">🏠 홈으로</a>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

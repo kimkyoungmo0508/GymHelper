@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>운동 기록</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📝 운동 기록</h1>
+
+<form method="POST">
+
+<input
+type="text"
+name="exercise"
+placeholder="운동 이름"
+required>
+
+<br><br>
+
+<input
+type="number"
+name="weight"
+placeholder="무게(kg)"
+required>
+
+<br><br>
+
+<input
+type="number"
+name="reps"
+placeholder="횟수"
+required>
+
+<br><br>
+
+<button type="submit">
+저장하기
+</button>
+
+</form>
+
+<hr>
+
+<h2>운동 기록</h2>
+
+<table border="1" style="margin:auto; border-collapse:collapse; width:500px;">
+
+<tr>
+    <th>운동</th>
+    <th>무게</th>
+    <th>횟수</th>
+</tr>
+
+{% for row in records %}
+
+<tr>
+
+<td>{{ row[0] }}</td>
+
+<td>{{ row[1] }} kg</td>
+
+<td>{{ row[2] }} 회</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">🏠 홈으로</a>
+
+</div>
+
+</body>
+
+</html>

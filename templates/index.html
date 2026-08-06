@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>🏋 Gym Helper</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏋 Gym Helper</h1>
+
+    <p class="subtitle">
+        운동을 더 스마트하게 관리해보세요 💪
+    </p>
+
+    <div class="menu">
+
+        <!-- 1RM -->
+        <div class="card" onclick="location.href='/onerm'">
+
+            <div class="icon">💪</div>
+
+            <h2>1RM 계산기</h2>
+
+            <p>최대 중량 계산</p>
+
+        </div>
+
+        <!-- 운동기록 -->
+        <div class="card" onclick="location.href='/record'">
+
+            <div class="icon">📝</div>
+
+            <h2>운동 기록</h2>
+
+            <p>운동 저장 및 조회</p>
+
+        </div>
+
+        <!-- 운동타이머 -->
+        <div class="card" onclick="location.href='/timer'">
+
+            <div class="icon">⏱</div>
+
+            <h2>운동 타이머</h2>
+
+            <p>세트 자동 관리</p>
+
+        </div>
+
+        <!-- AI 코치 -->
+        <div class="card" onclick="location.href='/coach'">
+
+            <div class="icon">🤖</div>
+
+            <h2>AI 운동 코치</h2>
+
+            <p>맞춤 운동 루틴 추천</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
