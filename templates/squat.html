@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>스쿼트 자세 분석</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='squat.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card squat-card">
+
+        <h1>🏋 스쿼트 자세 분석</h1>
+
+        <p class="subtitle">웹캠으로 스쿼트 자세를 실시간으로 분석해드려요</p>
+
+        <!-- 세트 수 입력 -->
+        <div id="setup-panel">
+
+            <input type="number" id="sets-input" placeholder="세트 수" value="3" min="1">
+
+            <button id="start-btn">▶ 시작</button>
+
+            <p class="hint">
+                시작을 누르면 카메라 접근 권한을 요청해요. 영상은 이 브라우저 안에서만 분석되고
+                서버로 전송되거나 저장되지 않아요.
+            </p>
+
+        </div>
+
+        <!-- 세트 진행 중 -->
+        <div id="running-panel" style="display:none;">
+
+            <h2 id="set-label">세트 0 / 0</h2>
+
+            <div class="video-wrap">
+                <video id="cam" autoplay playsinline muted></video>
+                <canvas id="overlay"></canvas>
+            </div>
+
+            <button id="end-set-btn">⏹ 세트 종료</button>
+
+            <button id="stop-btn" class="secondary">✋ 전체 종료</button>
+
+        </div>
+
+        <!-- 세트 종료 후 피드백 -->
+        <div id="feedback-panel" style="display:none;">
+
+            <h2 id="feedback-title"></h2>
+
+            <ul id="feedback-lines" class="feedback-list"></ul>
+
+            <p id="countdown"></p>
+
+            <button id="next-set-btn"></button>
+
+        </div>
+
+        <!-- 전체 세션 요약 -->
+        <div id="summary-panel" style="display:none;">
+
+            <h2>📊 전체 세션 요약</h2>
+
+            <table class="summary-table">
+                <thead>
+                    <tr><th>세트</th><th>반복 횟수</th><th>평균 깊이</th></tr>
+                </thead>
+                <tbody id="summary-body"></tbody>
+            </table>
+
+            <button onclick="location.reload()">🔄 다시하기</button>
+
+        </div>
+
+        <br>
+
+        <a href="/">🏠 홈으로</a>
+
+    </div>
+
+</div>
+
+<script type="module" src="{{ url_for('static', filename='squat.js') }}"></script>
+
+</body>
+
+</html>

@@ -16,6 +16,13 @@ def timer():
     return render_template("timer.html")
 
 
+@app.route("/squat")
+def squat():
+    # 자세 분석은 브라우저(MediaPipe Tasks Vision JS)에서 전부 처리되고,
+    # 서버는 페이지만 내려줍니다. 웹캠 영상은 서버로 전송되지 않습니다.
+    return render_template("squat.html")
+
+
 @app.route("/onerm", methods=["GET", "POST"])
 def onerm():
 
